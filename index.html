@@ -98,13 +98,14 @@ input[type=file]{display:none}
 
 /* Form Controls */
 .cfg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ws-grid>*,.qz-shell>*,.field{min-width:0}
 .field label{display:block;font-size:12px;font-weight:500;color:var(--mu);margin-bottom:5px}
 .field select,.field input[type=number],.field input[type=text]{width:100%;height:36px;padding:0 10px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--sf);font-size:13px}
 .checks{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer;user-select:none}
-.chk input{width:15px;height:15px;accent-color:var(--pr);margin:0}
+.chk input{width:15px;height:15px;flex:none;accent-color:var(--pr);margin:0}
 .cta-stack{display:flex;flex-direction:column;gap:8px}
-.cta-row{display:flex;gap:8px}
+.cta-row{display:flex;flex-wrap:wrap;gap:8px}
 .cta-row .btn{flex:1}
 
 /* Quick Summary Strip */
@@ -197,7 +198,8 @@ input[type=file]{display:none}
 .expl-box{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--sf2);border-left:3px solid var(--pr);font-size:13.5px;line-height:1.55;color:var(--tx2)}
 .expl-box strong{display:block;font-size:12px;color:var(--pr);margin-bottom:3px}
 
-.qcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.qcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.qcard-stem,.copt-t,.expl-box,.deck-title{overflow-wrap:anywhere}
 .flag-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--bd);font-size:12px;color:var(--mu)}
 .flag-btn.on{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);font-weight:500}
 
@@ -261,6 +263,14 @@ input[type=file]{display:none}
   header.top{padding:0 14px}
   .tb{padding:8px 10px}
 }
+@media(max-width:640px){
+  .tb,.ed-tb{position:static}
+  .seg-ctrl button,.fpill,.btn-sm,.flag-btn,.tab,.ed-ans-btn,.ntile{min-height:36px}
+  .ed-ans-btn{min-width:36px}
+}
+@media(max-width:520px){
+  .cfg-row{grid-template-columns:1fr}
+}
 @media print{
   body{background:#fff!important}
   header.top,#land,#editor,.tb,#cardWrap,.modal-bg{display:none!important}
@@ -310,7 +320,7 @@ input[type=file]{display:none}
 
         <div id="paneFile">
           <label class="drop" id="drop">
-            <input type="file" id="file" accept=".pdf,.docx,.txt,.md,.json,application/pdf">
+            <input type="file" id="file" accept=".pdf,.docx,.txt,.md,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,application/json">
             <span class="drop-ic">
               <svg class="ic-svg ic-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </span>
@@ -1605,6 +1615,7 @@ function openEditor(openBulk = false, fromQuiz = false) {
   show('#land', false);
   show('#quiz', false);
   show('#editor', true);
+  show('#topHeader', false);
   show('#bulkPanel', openBulk);
   $('#edTitle').textContent = deckName || 'Chỉnh sửa bộ đề';
   show('#edStartQuiz', !fromQuiz);
